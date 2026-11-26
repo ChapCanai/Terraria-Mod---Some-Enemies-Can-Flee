@@ -17,3 +17,6 @@ I recently added options to toggle enemies fleeing during blood moon, eclipse, p
 And options to toggle fleeing for enemies from the goblin army, old ones army, pirates, frost legion, or martian madness.
 
 (This idea probably already exists, like the Fear of Monsters mod. This is just my attempt at a basic version)
+
+Reported to be incompatible with the Universal Slider mod, changing the Buff Time Multiplier setting will remove any buffs from enemies, including the flee debuff, from what I've tested.
+

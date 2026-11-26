@@ -18,6 +18,9 @@ namespace EnemiesCanFlee.Common
         [DefaultValue(true)]
         public bool FleeEnabled;
 
+        [DefaultValue(600)]
+        public int FleeSeconds;
+
         [DefaultValue(800)]
         [Range(0, 999999)]
         public int DetectionRange;
@@ -25,7 +28,7 @@ namespace EnemiesCanFlee.Common
         [DefaultValue(false)]
         public bool NeedLineOfSight;
 
-        [DefaultValue(true)]
+        [DefaultValue(false)]
         public bool FleeFromLowHPPlayers;
 
         [DefaultValue(25)]
@@ -39,7 +42,7 @@ namespace EnemiesCanFlee.Common
         [DefaultValue(true)]
         public bool CheckKillCount;
 
-        [DefaultValue(1f)]
+        [DefaultValue(0.5f)]
         [Range(0f, 100f)]
         public float FleeChanceEachKill;
 
@@ -59,12 +62,12 @@ namespace EnemiesCanFlee.Common
         [DefaultValue(true)]
         public bool CheckLowHP;
 
-        [DefaultValue(50)]
+        [DefaultValue(35)]
         [Range(0, 100)]
         [Slider]
         public int LowHPPercent;
 
-        [DefaultValue(100)]
+        [DefaultValue(50)]
         [Range(0, 100)]
         [Slider]
         public int LowHPFleeChance;

@@ -8,6 +8,11 @@ Configs: {
 			Tooltip: Toggle the mod
 		}
 
+		FleeSeconds: {
+			Label: Flee Seconds
+			Tooltip: Stop fleeing after this long
+		}
+
 		DetectionRange: {
 			Label: Detection Range
 			Tooltip: How close before checking flee chance

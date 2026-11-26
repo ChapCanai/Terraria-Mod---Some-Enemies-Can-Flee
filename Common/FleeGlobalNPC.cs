@@ -167,11 +167,12 @@ namespace EnemiesCanFlee.Common
 
         // =======================================================================================
 
-        void AddFleeDebuff(NPC npc, int tick_duration = int.MaxValue)
+        void AddFleeDebuff(NPC npc)
         {
             var config = Config.Instance;
             if (config == null) return;
             if (!config.FleeEnabled) return;
+            int tick_duration = config.FleeSeconds * 60;
             npc.AddBuff(ModContent.BuffType<FleeDebuff>(), tick_duration);
             npc.netUpdate = true; // synchronize with server
 
