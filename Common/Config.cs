@@ -62,12 +62,12 @@ namespace EnemiesCanFlee.Common
         [DefaultValue(true)]
         public bool CheckLowHP;
 
-        [DefaultValue(35)]
+        [DefaultValue(40)]
         [Range(0, 100)]
         [Slider]
         public int LowHPPercent;
 
-        [DefaultValue(50)]
+        [DefaultValue(100)]
         [Range(0, 100)]
         [Slider]
         public int LowHPFleeChance;

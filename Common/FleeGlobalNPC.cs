@@ -11,33 +11,31 @@ namespace EnemiesCanFlee.Common
     {
         public override bool InstancePerEntity => true;
 
-        // =======================================================================================
-
-        int slowUpdateTickTimer = 0;
-        const int slowUpdateTicks = 30; // 60 ticks = 1 second
-
-        bool IsSlowUpdateDone()
-        {
-            slowUpdateTickTimer++;
-            if (slowUpdateTickTimer < slowUpdateTicks) return false;
-            slowUpdateTickTimer = 0;
-            return true;
-        }
-
         public override void AI(NPC npc)
-        {
-            if (IsSlowUpdateDone())
-                OnSlowUpdate(npc);
-        }
-
-        void OnSlowUpdate(NPC npc)
         {
             var config = Config.Instance;
             if (config == null) return;
             if (!config.FleeEnabled) return;
             if (IsMultiplayerClient) return;
-            if (!IsValidEnemy(npc)) return;
+            RunSlowUpdate(npc);
+        }
 
+        // =======================================================================================
+
+        int slowUpdateTickTimer = 0;
+        const int slowUpdateTicks = 30; // 60 ticks = 1 second
+
+        void RunSlowUpdate(NPC npc)
+        {
+            slowUpdateTickTimer++;
+            if (slowUpdateTickTimer < slowUpdateTicks) return;
+            OnSlowUpdate(npc);
+            slowUpdateTickTimer = 0;
+        }
+
+        void OnSlowUpdate(NPC npc)
+        {
+            if (!IsValidEnemy(npc)) return;
             CheckKillCount(npc);
             CheckLowHP(npc);
         }
