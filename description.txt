@@ -6,7 +6,7 @@ They will go the opposite direction like they have the Confused debuff, so those
 The difference between this flee debuff and Confused debuff is just no question mark above their heads.
 
 You can change how much percentage is added to the flee chance each kill count, and the max flee chance.
-The default value is +1% each kill, so a kill count of 100 makes 100% of future enemies of the same type flee once they are close enough and can see you.
+The default value is +0.5% each kill, so a kill count of 100 makes 50% of future enemies of the same type flee once they are close enough and can see you.
 
 You can change the threshold percent of their HP left to consider as low, and the flee percent chance.
 They can keep fighting if the player is also low.
