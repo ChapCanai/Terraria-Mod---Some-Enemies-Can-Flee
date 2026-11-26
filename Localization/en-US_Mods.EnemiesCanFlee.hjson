@@ -1,0 +1,147 @@
+Configs: {
+	Config: {
+		DisplayName: Config
+
+		FleeEnabled: {
+			Header: Main Settings
+			Label: Flee Enabled
+			Tooltip: Toggle the mod
+		}
+
+		DetectionRange: {
+			Label: Detection Range
+			Tooltip: How close before checking flee chance
+		}
+
+		NeedLineOfSight: {
+			Label: Need Line Of Sight
+			Tooltip: Should require enemies to see the player before fleeing?
+		}
+
+		FleeFromLowHPPlayers: {
+			Label: Flee From Low HP Players
+			Tooltip: Turn off to keep fighting low HP players, they might stand a chance
+		}
+
+		PlayerLowHPPercent: {
+			Label: Player Low HP Percent
+			Tooltip: Player HP Percent threshold to be considered as low
+		}
+
+		CheckKillCount: {
+			Header: Kill Count Flee
+			Label: Check Kill Count
+			Tooltip: Should enemies have a chance to flee due to your Kill Count?
+		}
+
+		FleeChanceEachKill: {
+			Label: Flee Chance Each Kill
+			Tooltip: Percentage to add to the flee chance for each kill count
+		}
+
+		KillCountMinFleeChance: {
+			Label: Kill Count Min Flee Chance
+			Tooltip: Final Kill Count flee percent chance cannot be lower than this number
+		}
+
+		KillCountMaxFleeChance: {
+			Label: Kill Count Max Flee Chance
+			Tooltip: Final Kill Count flee percent chance cannot be higher than this number
+		}
+
+		CheckLowHP: {
+			Header: Low HP Flee
+			Label: Check Low HP
+			Tooltip: Should enemies have a chance to flee when low HP?
+		}
+
+		LowHPPercent: {
+			Label: Low HP Percent
+			Tooltip: Enemy HP percent threshold to be considered as low
+		}
+
+		LowHPFleeChance: {
+			Label: Low HP Flee Chance
+			Tooltip: Percent chance to flee after detecting the player when low HP
+		}
+
+		Debug: {
+			Header: Debug
+			Label: Debug
+			Tooltip: Print logs?
+		}
+	}
+
+	BlacklistConfig: {
+		DisplayName: Blacklist Config
+
+		BlacklistedAIStyles: {
+			Header: Blacklist
+			Label: Blacklisted AI Styles
+			Tooltip: 8 = caster ai, 97 = nebula floater ai, they face away but still shoot at player
+		}
+	}
+
+	EventsConfig: {
+		DisplayName: Events Config
+
+		FleeDuringBloodMoon: {
+			Header: Hostile Events
+			Label: Flee During Blood Moon
+			Tooltip: Should any enemies flee during a Blood Moon?
+		}
+
+		FleeDuringEclipse: {
+			Label: Flee During Eclipse
+			Tooltip: Should any enemies flee during a Solar Eclipse?
+		}
+
+		FleeDuringPumpkinMoon: {
+			Label: Flee During Pumpkin Moon
+			Tooltip: Should any enemies flee during a Pumpkin Moon?
+		}
+
+		FleeDuringFrostMoon: {
+			Label: Flee During Frost Moon
+			Tooltip: Should any enemies flee during a Frost Moon?
+		}
+
+		FleeDuringLunarEvent: {
+			Label: Flee During Lunar Event
+			Tooltip: Should any enemies flee during a Lunar Event?
+		}
+
+		GoblinArmyEnemiesFlee: {
+			Header: Invasions
+			Label: Goblin Army Enemies Flee
+			Tooltip: Should any Goblin Army enemies flee?
+		}
+
+		OldOnesArmyEnemiesFlee: {
+			Label: Old Ones Army Enemies Flee
+			Tooltip: Should any Old Ones Army enemies flee?
+		}
+
+		PirateEnemiesFlee: {
+			Label: Pirate Enemies Flee
+			Tooltip: Should any Pirate enemies flee?
+		}
+
+		FrostLegionEnemiesFlee: {
+			Label: Frost Legion Enemies Flee
+			Tooltip: Should any Frost Legion enemies flee?
+		}
+
+		MartianMadnessEnemiesFlee: {
+			Label: Martian Madness Enemies Flee
+			Tooltip: Should any Martian Madness enemies flee?
+		}
+	}
+}
+
+Buffs: {
+	FleeDebuff: {
+		DisplayName: Fleeing
+		Description: WHY are you running?
+	}
+}

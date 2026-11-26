@@ -1,0 +1,57 @@
+using System;
+using Mono.Cecil.Cil;
+using MonoMod.Cil;
+using Terraria;
+using Terraria.ModLoader;
+using EnemiesCanFlee.Buffs;
+
+namespace EnemiesCanFlee.Common
+{
+    public class FleeSystem : ModSystem
+    {
+        public override void Load()
+        {
+            IL_NPC.SetTargetTrackingValues += EditConfusedCheck;
+        }
+
+        public override void Unload()
+        {
+            IL_NPC.SetTargetTrackingValues -= EditConfusedCheck;
+        }
+
+        void EditConfusedCheck(ILContext il)
+        {
+            ILCursor cursor = new(il);
+
+            if (!cursor.TryGotoNext(
+                MoveType.After,
+                i => i.MatchLdfld<NPC>("confused")
+            ))
+            {
+                Mod.Logger.Error("Could not find confused check");
+                return;
+            }
+
+            // Stack already contains NPC.confused.
+
+            cursor.Emit(OpCodes.Ldarg_0);
+
+            cursor.EmitDelegate<Func<NPC, bool>>(npc =>
+            {
+                bool b_flee = npc.HasBuff(
+                    ModContent.BuffType<FleeDebuff>()
+                );
+
+                // if (b_flee && Main.GameUpdateCount % 60 == 0)
+                //     Main.NewText($"Detected: {npc.FullName}");
+
+                return b_flee;
+            });
+
+            // Combine both Boolean values.
+            cursor.Emit(OpCodes.Or);
+
+            Mod.Logger.Info("Successfully patched Confused AI check");
+        }
+    }
+}

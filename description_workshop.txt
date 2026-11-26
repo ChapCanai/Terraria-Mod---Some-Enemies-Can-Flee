@@ -1,0 +1,19 @@
+Kill Count flee chance: The more you kill an enemy type, the higher the chance for the next one to run away.
+Low HP flee chance: They might run away when low HP.
+
+They will go the opposite direction like they have the Confused debuff, so those immune to Confused will likely never flee; bosses and friendly NPCs won't be affected, as well as most modded enemies with their own AI.
+
+The difference between this flee debuff and Confused debuff is just no question mark above their heads.
+
+You can change how much percentage is added to the flee chance each kill count, and the max flee chance.
+The default value is +1% each kill, so a kill count of 100 makes 100% of future enemies of the same type flee once they are close enough and can see you.
+
+You can change the threshold percent of their HP left to consider as low, and the flee percent chance.
+They can keep fighting if the player is also low.
+
+You can also change the detection range, or whether they require line of sight before doing the flee checks.
+
+I recently added options to toggle enemies fleeing during blood moon, eclipse, pumpkin moon, frost moon, or lunar event.
+And options to toggle fleeing for enemies from the goblin army, old ones army, pirates, frost legion, or martian madness.
+
+(This idea probably already exists, like the Fear of Monsters mod. This is just my attempt at a basic version)

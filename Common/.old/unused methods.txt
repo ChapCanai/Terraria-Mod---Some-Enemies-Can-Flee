@@ -1,0 +1,41 @@
+public override void OnSpawn(NPC npc, IEntitySource source)
+{
+
+}
+
+bool TryGetNearestPlayer(NPC npc, out Player nearest_player)
+{
+    nearest_player = null;
+    float nearest_range_sqr = float.MaxValue;
+
+    foreach (var player in Main.player)
+    {
+        if (!IsAlive(player)) continue;
+
+        float range_sqr = Vector2.DistanceSquared(npc.Center, player.Center);
+        if (range_sqr >= nearest_range_sqr) continue;
+
+        nearest_range_sqr = range_sqr;
+        nearest_player = player;
+    }
+
+    return nearest_player != null;
+}
+
+bool TryGetDirection(NPC from_npc, Player to_target, out Vector2 direction)
+{
+    direction = to_target.Center - from_npc.Center;
+    if (direction != Vector2.Zero)
+    {
+        direction.Normalize();
+        return true;
+    }
+    return false;
+}
+
+public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
+{
+	var config = Config.Instance;
+	if (config != null && IsFleeing(npc) && !config.CanHitPlayerWhileFleeing && !npc.buffImmune[BuffID.Confused]) return false;
+	return base.CanHitPlayer(npc, target, ref cooldownSlot); // do the default and obey other things like the royal gel
+}
